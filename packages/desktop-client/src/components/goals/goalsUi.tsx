@@ -5,14 +5,6 @@ import { Text } from '@actual-app/components/text';
 import { theme } from '@actual-app/components/theme';
 import { View } from '@actual-app/components/view';
 
-import type { GoalPriority } from './goalsModel';
-
-export const priorityColor: Record<GoalPriority, string> = {
-  high: '#f0875a',
-  medium: '#7d75f5',
-  low: '#8a90a6',
-};
-
 export const numeric = { fontVariantNumeric: 'tabular-nums' } as const;
 
 export function ProgressRing({
@@ -131,8 +123,7 @@ export function Segment<T extends string>({
               value === option.value ? theme.pageText : theme.pageTextSubdued,
             backgroundColor:
               value === option.value ? theme.tableBackground : 'transparent',
-            boxShadow:
-              value === option.value ? '0 1px 3px rgba(0,0,0,.3)' : 'none',
+            boxShadow: 'none',
           }}
         >
           {option.label}

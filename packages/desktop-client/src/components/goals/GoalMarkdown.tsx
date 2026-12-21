@@ -48,7 +48,7 @@ const styles = css(markdownBaseStyles, {
   '& blockquote': {
     margin: '8px 0',
     padding: '6px 12px',
-    borderLeft: `3px solid ${theme.pageTextLink}`,
+    borderLeft: `2px solid ${theme.tableBorder}`,
     color: theme.pageTextSubdued,
     backgroundColor: theme.tableRowHeaderBackground,
     borderRadius: '0 8px 8px 0',

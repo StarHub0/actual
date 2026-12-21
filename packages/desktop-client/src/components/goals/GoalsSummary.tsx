@@ -13,12 +13,10 @@ function Tile({
   label,
   value,
   foot,
-  accent,
 }: {
   label: ReactNode;
   value: string;
   foot?: ReactNode;
-  accent?: string;
 }) {
   return (
     <View
@@ -26,17 +24,16 @@ function Tile({
         flex: '1 1 200px',
         gap: 6,
         padding: '16px 18px',
-        borderRadius: 14,
+        borderRadius: 10,
         backgroundColor: theme.cardBackground,
         border: `1px solid ${theme.tableBorder}`,
-        borderTop: `3px solid ${accent ?? theme.pageTextLink}`,
         minWidth: 0,
       }}
     >
       <Text style={{ fontSize: 12.5, color: theme.pageTextSubdued }}>
         {label}
       </Text>
-      <Text style={{ ...numeric, fontSize: 24, fontWeight: 700 }}>{value}</Text>
+      <Text style={{ ...numeric, fontSize: 22, fontWeight: 600 }}>{value}</Text>
       {foot}
     </View>
   );
@@ -69,8 +66,8 @@ export function GoalsSummary({
         foot={
           <View
             style={{
-              height: 6,
-              borderRadius: 6,
+              height: 4,
+              borderRadius: 4,
               overflow: 'hidden',
               backgroundColor: theme.tableBorder,
             }}
@@ -88,7 +85,6 @@ export function GoalsSummary({
       <Tile
         label=<Trans>Total price</Trans>
         value={format(target, 'financial')}
-        accent="#f7931a"
         foot={
           <Text
             style={{ ...numeric, fontSize: 12.5, color: theme.pageTextSubdued }}
@@ -100,12 +96,10 @@ export function GoalsSummary({
       <Tile
         label=<Trans>Needed per month</Trans>
         value={format(monthly, 'financial')}
-        accent="#f0875a"
       />
       <Tile
         label=<Trans>Goals</Trans>
         value={`${reached}/${count}`}
-        accent="#34c77b"
         foot={
           <Text style={{ fontSize: 12.5, color: theme.pageTextSubdued }}>
             <Trans>completed</Trans>

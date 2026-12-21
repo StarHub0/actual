@@ -25,7 +25,7 @@ import {
   parseChecklist,
 } from './goalsModel';
 import type { SavingsGoal } from './goalsModel';
-import { numeric, Pill, priorityColor, ProgressRing } from './goalsUi';
+import { numeric, Pill, ProgressRing } from './goalsUi';
 
 export type GoalCardProps = {
   goal: SavingsGoal;
@@ -104,7 +104,6 @@ function GoalCardBody({
   const deadline = goal.deadline
     ? deadlineLabel(goal.deadline, locale, t)
     : null;
-  const accent = progress.reached ? '#34c77b' : priorityColor[priority];
 
   function addMoney(cents: number) {
     if (!(cents > 0)) return;
@@ -125,12 +124,11 @@ function GoalCardBody({
       style={{
         backgroundColor: theme.cardBackground,
         border: `1px solid ${theme.tableBorder}`,
-        borderRadius: 18,
+        borderRadius: 10,
         overflow: 'hidden',
         flex: '1 1 340px',
         maxWidth: 460,
         minWidth: 0,
-        boxShadow: '0 12px 32px rgba(0,0,0,0.22)',
       }}
     >
       <View style={{ height: 150, flexShrink: 0 }}>
@@ -153,7 +151,7 @@ function GoalCardBody({
             justifyContent: 'space-between',
           }}
         >
-          <Pill color={accent} solid>
+          <Pill color="rgba(12,14,22,.6)" solid>
             {progress.reached ? t('Done') : t(priorityText[priority])}
           </Pill>
           {goal.link && (
@@ -175,7 +173,7 @@ function GoalCardBody({
         </View>
         <View style={{ position: 'absolute', left: 16, right: 16, bottom: 12 }}>
           <Text
-            style={{ fontSize: 22, fontWeight: 700, color: '#fff' }}
+            style={{ fontSize: 20, fontWeight: 600, color: '#fff' }}
             data-testid="goal-name"
           >
             {goal.name}
