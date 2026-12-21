@@ -60,7 +60,9 @@ export function GoalsSummary({
   const percent = target > 0 ? Math.min(100, (saved / target) * 100) : 0;
 
   return (
-    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 14 }}>
+    <View
+      style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 14, flexShrink: 0 }}
+    >
       <Tile
         label=<Trans>Saved</Trans>
         value={format(saved, 'financial')}

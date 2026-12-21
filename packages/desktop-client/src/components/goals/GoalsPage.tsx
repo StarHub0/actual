@@ -123,7 +123,7 @@ export function GoalsPage() {
 
   return (
     <Page header={t('Goals')} padding={20}>
-      <View style={{ gap: 22, maxWidth: 1400 }}>
+      <View style={{ gap: 22, maxWidth: 1400, flexShrink: 0 }}>
         {goals.length > 0 && (
           <GoalsSummary
             saved={totals.saved}
@@ -141,6 +141,7 @@ export function GoalsPage() {
             justifyContent: 'space-between',
             alignItems: 'center',
             gap: 12,
+            flexShrink: 0,
           }}
         >
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
@@ -189,7 +190,15 @@ export function GoalsPage() {
             </Button>
           </View>
         ) : (
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 20 }}>
+          <View
+            style={{
+              flexDirection: 'row',
+              flexWrap: 'wrap',
+              alignItems: 'flex-start',
+              gap: 20,
+              flexShrink: 0,
+            }}
+          >
             {visible.map(({ goal }) => (
               <GoalCard
                 key={goal.id}

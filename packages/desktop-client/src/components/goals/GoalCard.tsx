@@ -133,7 +133,7 @@ function GoalCardBody({
         boxShadow: '0 12px 32px rgba(0,0,0,0.22)',
       }}
     >
-      <View style={{ height: 150 }}>
+      <View style={{ height: 150, flexShrink: 0 }}>
         <GoalImage goalId={goal.id} />
         <View
           style={{
